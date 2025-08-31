@@ -1,0 +1,238 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| demo               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.07 sec)
+
+mysql> use demo;
+Database changed
+mysql> show tables;
++---------------------------+
+| Tables_in_demo            |
++---------------------------+
+| department                |
+| employee                  |
+| employee_details          |
+| pensioner_medical_history |
++---------------------------+
+4 rows in set (0.01 sec)
+
+
+mysql> select * from employee;
++-------------+---------------+--------------------------+----------------------+-----------------+---------+
+| Employee_Id | Employee_Name | Employee_Designation     | Employee_Address     | Employee_Salary | Dept_Id |
++-------------+---------------+--------------------------+----------------------+-----------------+---------+
+|        1001 | Alice         | Software Engineer        | 123 Maple St, CityA  |        60000.00 |       1 |
+|        1002 | Bob           | Senior Software Engineer | 456 Oak Ave, CityB   |        80000.00 |       1 |
+|        1003 | Charlie       | Project Manager          | 789 Pine Rd, CityC   |        90000.00 |       3 |
+|        1004 | David         | Software Engineer        | 321 Elm St, CityD    |        62000.00 |       1 |
+|        1005 | Eva           | HR Manager               | 654 Cedar Ave, CityE |        70000.00 |       2 |
+|        2001 | Grace         | Software Engineer        | 12 Willow St, CityX  |        75000.00 |       1 |
+|        2002 | Henry         | Senior Software Engineer | 34 Oak St, CityY     |        95000.00 |       1 |
+|        2003 | Ivy           | Project Manager          | 56 Pine St, CityZ    |       105000.00 |       3 |
+|        2004 | Jack          | Software Engineer        | 78 Maple St, CityX   |        75000.00 |       1 |
+|        2005 | Karen         | HR Manager               | 90 Cedar St, CityY   |        85000.00 |       2 |
+|        2006 | Leo           | Accountant               | 23 Elm St, CityZ     |        65000.00 |       2 |
+|        2007 | Mia           | Software Engineer        | 45 Birch St, CityX   |        75000.00 |       1 |
+|        2008 | Nina          | Project Coordinator      | 67 Spruce St, CityY  |        95000.00 |       3 |
+|        2009 | Oscar         | Marketing Manager        | 89 Aspen St, CityZ   |        70000.00 |       4 |
+|        2010 | Paul          | Intern                   | 11 Willow St, CityX  |        50000.00 |       1 |
++-------------+---------------+--------------------------+----------------------+-----------------+---------+
+15 rows in set (0.01 sec)
+
+mysql> select Employee_Name, Count(*) from employee having group by Employee_Name Count>2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'group by Employee_Name Count>2' at line 1
+mysql> select Employee_Name ,Count(*) from employee having group by Employee_Name Count(*)>2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'group by Employee_Name Count(*)>2' at line 1
+mysql> select Employee_Name, Count(*) from employee group by having Employee_Name Count(*)>2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'having Employee_Name Count(*)>2' at line 1
+mysql> select Employee_Name ,Count(*) from employee group by Employee_Name having Count(*)>2;
+Empty set (0.01 sec)
+
+mysql> show tables;
++---------------------------+
+| Tables_in_demo            |
++---------------------------+
+| department                |
+| employee                  |
+| employee_details          |
+| pensioner_medical_history |
++---------------------------+
+4 rows in set (0.01 sec)
+
+mysql> select * from employee_details;
++-------------+---------------+--------------------------+----------------------------+
+| employee_Id | employee_Name | employee_Designation     | employee_Address           |
++-------------+---------------+--------------------------+----------------------------+
+|      234678 | jyoti         | SeniorSoftwareEngineer   | 123 Main Street Solapur    |
+|        NULL | NULL          | NULL                     | Solapur maharashtra ,India |
+|       23456 | snehu         | SeniorSoftwareEngineer   | Naldurg maharashtra        |
+|        1001 | Alice         | Software Engineer        | 123 Maple St, CityA        |
+|        1002 | Bob           | Senior Software Engineer | 456 Oak Ave, CityB         |
+|        1003 | Charlie       | Project Manager          | 789 Pine Rd, CityC         |
+|        1004 | David         | Software Engineer        | 321 Elm St, CityD          |
+|        1005 | Eva           | HR Manager               | 654 Cedar Ave, CityE       |
+|        1006 | Frank         | QA Engineer              | 987 Birch Rd, CityF        |
+|        1007 | Grace         | Software Engineer        | 111 Spruce St, CityG       |
+|        1008 | Hannah        | Senior Software Engineer | 222 Walnut Ave, CityH      |
+|        1009 | Ian           | Project Manager          | 333 Chestnut Rd, CityI     |
+|        1010 | Judy          | HR Manager               | 444 Poplar St, CityJ       |
+|        1011 | Kevin         | Software Engineer        | 555 Pine Ave, CityK        |
+|        1012 | Laura         | QA Engineer              | 666 Oak Rd, CityL          |
+|        1013 | Mike          | Senior Software Engineer | 777 Maple St, CityM        |
+|        1014 | Nina          | Project Manager          | 888 Cedar Ave, CityN       |
+|        1015 | Oscar         | Software Engineer        | 999 Spruce Rd, CityO       |
+|        1016 | Pam           | QA Engineer              | 101 Elm St, CityP          |
+|        1017 | Quinn         | Senior Software Engineer | 202 Walnut Ave, CityQ      |
+|        1018 | Rachel        | HR Manager               | 303 Chestnut Rd, CityR     |
+|        1019 | Steve         | Software Engineer        | 404 Poplar St, CityS       |
+|        1020 | Tina          | Project Manager          | 505 Maple Ave, CityT       |
+|        1021 | Uma           | QA Engineer              | 606 Oak Rd, CityU          |
+|        1022 | Victor        | Senior Software Engineer | 707 Cedar St, CityV        |
+|        1023 | Wendy         | Software Engineer        | 808 Spruce Ave, CityW      |
+|        1024 | Xander        | Project Manager          | 909 Elm Rd, CityX          |
+|        1025 | Yara          | HR Manager               | 111 Poplar St, CityY       |
+|        1026 | Zane          | QA Engineer              | 222 Maple Ave, CityZ       |
+|        1027 | Adam          | Software Engineer        | 333 Oak Rd, CityAA         |
+|        1028 | Bella         | Senior Software Engineer | 444 Cedar St, CityBB       |
+|        1029 | Carl          | Project Manager          | 555 Spruce Ave, CityCC     |
+|        1030 | Diana         | HR Manager               | 666 Elm Rd, CityDD         |
+|        1031 | Ethan         | Software Engineer        | 777 Poplar St, CityEE      |
+|        1032 | Fiona         | QA Engineer              | 888 Maple Ave, CityFF      |
+|        1033 | George        | Senior Software Engineer | 999 Oak Rd, CityGG         |
+|        1034 | Holly         | Project Manager          | 101 Cedar St, CityHH       |
+|        1035 | Ian           | Software Engineer        | 202 Spruce Ave, CityII     |
+|        1036 | Jasmine       | HR Manager               | 303 Elm Rd, CityJJ         |
+|        1037 | Kyle          | QA Engineer              | 404 Poplar St, CityKK      |
+|        1038 | Lily          | Senior Software Engineer | 505 Maple Ave, CityLL      |
+|        1039 | Mark          | Software Engineer        | 606 Oak Rd, CityMM         |
+|        1040 | Nora          | Project Manager          | 707 Cedar St, CityNN       |
+|        1041 | Owen          | QA Engineer              | 808 Spruce Ave, CityOO     |
+|        1042 | Paula         | HR Manager               | 909 Elm Rd, CityPP         |
+|        1043 | Quincy        | Software Engineer        | 111 Poplar St, CityQQ      |
+|        1044 | Rita          | Senior Software Engineer | 222 Maple Ave, CityRR      |
+|        1045 | Sam           | Project Manager          | 333 Oak Rd, CitySS         |
+|        1046 | Tracy         | QA Engineer              | 444 Cedar St, CityTT       |
+|        1047 | Umar          | Software Engineer        | 555 Spruce Ave, CityUU     |
+|        1048 | Vera          | HR Manager               | 666 Elm Rd, CityVV         |
+|        1049 | Will          | Senior Software Engineer | 777 Poplar St, CityWW      |
+|        1050 | Xena          | Software Engineer        | 888 Maple Ave, CityXX      |
+|        1051 | Yusuf         | Project Manager          | 999 Oak Rd, CityYY         |
+|        1052 | Zara          | QA Engineer              | 101 Cedar St, CityZZ       |
+|        1053 | Alan          | Software Engineer        | 202 Spruce Ave, CityAAA    |
+|        1054 | Brenda        | HR Manager               | 303 Elm Rd, CityBBB        |
+|        1055 | Chris         | Senior Software Engineer | 404 Poplar St, CityCCC     |
+|        1056 | Daisy         | Project Manager          | 505 Maple Ave, CityDDD     |
+|        1057 | Eli           | Software Engineer        | 606 Oak Rd, CityEEE        |
+|        1058 | Faith         | QA Engineer              | 707 Cedar St, CityFFF      |
+|        1059 | Gabe          | Senior Software Engineer | 808 Spruce Ave, CityGGG    |
+|        1060 | Hana          | HR Manager               | 909 Elm Rd, CityHHH        |
+|        1061 | Iris          | Software Engineer        | 111 Poplar St, CityIII     |
+|        1062 | Jack          | Project Manager          | 222 Maple Ave, CityJJJ     |
+|        1063 | Kara          | QA Engineer              | 333 Oak Rd, CityKKK        |
+|        1064 | Leo           | Senior Software Engineer | 444 Cedar St, CityLLL      |
+|        1065 | Maya          | Software Engineer        | 555 Spruce Ave, CityMMM    |
+|        1066 | Noah          | HR Manager               | 666 Elm Rd, CityNNN        |
+|        1067 | Olivia        | Project Manager          | 777 Poplar St, CityOOO     |
+|        1068 | Peter         | QA Engineer              | 888 Maple Ave, CityPPP     |
+|        1069 | Queen         | Senior Software Engineer | 999 Oak Rd, CityQQQ        |
+|        1070 | Ryan          | Software Engineer        | 101 Cedar St, CityRRR      |
+|        1071 | Sophia        | Project Manager          | 202 Spruce Ave, CitySSS    |
+|        1072 | Tom           | QA Engineer              | 303 Elm Rd, CityTTT        |
+|        1073 | Uma           | Software Engineer        | 404 Poplar St, CityUUU     |
+|        1074 | Victor        | HR Manager               | 505 Maple Ave, CityVVV     |
+|        1075 | Willa         | Senior Software Engineer | 606 Oak Rd, CityWWW        |
+|        1076 | Xavier        | Software Engineer        | 707 Cedar St, CityXXX      |
+|        1077 | Yasmine       | Project Manager          | 808 Spruce Ave, CityYYY    |
+|        1078 | Zack          | QA Engineer              | 909 Elm Rd, CityZZZ        |
+|        1079 | Aaron         | Software Engineer        | 111 Poplar St, CityAAAA    |
+|        1080 | Bella         | HR Manager               | 222 Maple Ave, CityBBBB    |
+|        1081 | Cody          | Senior Software Engineer | 333 Oak Rd, CityCCCC       |
+|        1082 | Diana         | Project Manager          | 444 Cedar St, CityDDDD     |
+|        1083 | Evan          | Software Engineer        | 555 Spruce Ave, CityEEEE   |
+|        1084 | Fay           | QA Engineer              | 666 Elm Rd, CityFFFF       |
+|        1085 | Gina          | Senior Software Engineer | 777 Poplar St, CityGGGG    |
+|        1086 | Harry         | Software Engineer        | 888 Maple Ave, CityHHHH    |
+|        1087 | Isla          | Project Manager          | 999 Oak Rd, CityIIII       |
+|        1088 | Jake          | QA Engineer              | 101 Cedar St, CityJJJJ     |
+|        1089 | Kylie         | Software Engineer        | 202 Spruce Ave, CityKKKK   |
+|        1090 | Liam          | HR Manager               | 303 Elm Rd, CityLLLL       |
+|        1091 | Mia           | Senior Software Engineer | 404 Poplar St, CityMMMM    |
+|        1092 | Noel          | Project Manager          | 505 Maple Ave, CityNNNN    |
+|        1093 | Olga          | Software Engineer        | 606 Oak Rd, CityOOOO       |
+|        1094 | Paul          | QA Engineer              | 707 Cedar St, CityPPPP     |
+|        1095 | Quinn         | Senior Software Engineer | 808 Spruce Ave, CityQQQQ   |
+|        1096 | Riley         | Software Engineer        | 909 Elm Rd, CityRRRR       |
+|        1097 | Sara          | Project Manager          | 111 Poplar St, CitySSSS    |
+|        1098 | Tyler         | QA Engineer              | 222 Maple Ave, CityTTTT    |
+|        1099 | Uma           | Software Engineer        | 333 Oak Rd, CityUUUU       |
+|        1100 | Zara          | QA Engineer              | 444 Cedar St, CityVVVV     |
++-------------+---------------+--------------------------+----------------------------+
+103 rows in set (0.02 sec)
+
+mysql> SELECT employee_designation, COUNT(*) AS emp_count
+    -> FROM employee_details
+    -> GROUP BY employee_designation
+    -> HAVING COUNT(*) > 2;
++--------------------------+-----------+
+| employee_designation     | emp_count |
++--------------------------+-----------+
+| Software Engineer        |        28 |
+| Senior Software Engineer |        19 |
+| Project Manager          |        19 |
+| HR Manager               |        14 |
+| QA Engineer              |        20 |
++--------------------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select Employee_Name , Count(*) from employee_details group by Employee_Name having Count(*)>1;
++---------------+----------+
+| Employee_Name | Count(*) |
++---------------+----------+
+| Ian           |        2 |
+| Quinn         |        2 |
+| Uma           |        3 |
+| Victor        |        2 |
+| Bella         |        2 |
+| Diana         |        2 |
+| Zara          |        2 |
++---------------+----------+
+7 rows in set (0.01 sec)
+
+mysql> select Employee_Name ,sum(employee_Id) As "empCount" from employee group by Employee_Name;
++---------------+----------+
+| Employee_Name | empCount |
++---------------+----------+
+| Alice         |     1001 |
+| Bob           |     1002 |
+| Charlie       |     1003 |
+| David         |     1004 |
+| Eva           |     1005 |
+| Grace         |     2001 |
+| Henry         |     2002 |
+| Ivy           |     2003 |
+| Jack          |     2004 |
+| Karen         |     2005 |
+| Leo           |     2006 |
+| Mia           |     2007 |
+| Nina          |     2008 |
+| Oscar         |     2009 |
+| Paul          |     2010 |
++---------------+----------+
+15 rows in set (0.01 sec)
+
+mysql> select Employee_Name ,Count(*) from employee group by Employee_Name having Employee_Name="Jack";
++---------------+----------+
+| Employee_Name | Count(*) |
++---------------+----------+
+| Jack          |        1 |
++---------------+----------+
+1 row in set (0.02 sec)
+
+mysql>
